@@ -1,0 +1,35 @@
+{
+    "incident_id": "INC-2024-0893",
+    "timestamp": "2026-02-11T12:30:00Z",
+    "source": "cloudwatch",
+    "alert_name": "AnomalousTrafficPattern",
+    "severity": "medium",
+    "affected_resource": {
+        "type": "load_balancer",
+        "name": "prod-alb-main",
+        "environment": "production",
+        "region": "eu-west-1"
+    },
+    "metrics": {
+        "requests_per_second": 12500,
+        "baseline_rps": 8000,
+        "unique_ips": 3400,
+        "error_rate_percent": 1.2
+    },
+    "symptoms": [
+        "Traffic 56% above baseline",
+        "Spike originated from multiple geographic regions",
+        "No correlated application errors"
+    ],
+    "recent_events": [
+        {
+            "type": "marketing_campaign",
+            "started_at": "2026-02-11T11:00:00Z"
+        },
+        {
+            "type": "product_launch",
+            "started_at": "2026-02-11T09:00:00Z"
+        }
+    ],
+    "notes": "Could be legitimate traffic from campaign or early-stage DDoS"
+}

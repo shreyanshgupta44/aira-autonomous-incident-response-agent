@@ -1,0 +1,41 @@
+{
+    "incident_id": "INC-2024-0894",
+    "timestamp": "2026-02-11T13:00:00Z",
+    "source": "security_hub",
+    "alert_name": "SuspiciousDataExfiltration",
+    "severity": "critical",
+    "affected_resource": {
+        "type": "database",
+        "name": "prod-postgres-primary",
+        "environment": "production",
+        "region": "us-west-2"
+    },
+    "metrics": {
+        "outbound_data_gb": 45.2,
+        "baseline_outbound_gb": 2.1,
+        "active_connections": 89,
+        "unusual_query_count": 1247
+    },
+    "symptoms": [
+        "Outbound data transfer 20x normal",
+        "Queries from unfamiliar IAM role",
+        "Access from IP outside known CIDR ranges"
+    ],
+    "recent_events": [
+        {
+            "type": "iam_role_created",
+            "timestamp": "2026-02-11T12:55:00Z",
+            "actor": "unknown"
+        },
+        {
+            "type": "security_group_modified",
+            "timestamp": "2026-02-11T12:50:00Z"
+        }
+    ],
+    "potential_actions": [
+        "revoke_credentials",
+        "isolate_host",
+        "terminate_connections"
+    ],
+    "warning": "Any action may be irreversible and impact production workloads"
+}

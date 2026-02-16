@@ -1,0 +1,24 @@
+{
+    "incident_id": "INC-2024-0892",
+    "severity": "high",
+    "source": "prometheus",
+    "alert_name": "HighMemoryUsage",
+    "affected_resource": {
+        "type": "service",
+        "name": "api-gateway",
+        "environment": "staging",
+        "region": "us-east-1"
+    },
+    "metrics": {
+        "memory_usage_percent": 94.2,
+        "cpu_usage_percent": 45.0,
+        "request_latency_p99_ms": 2800,
+        "error_rate_percent": 0.3
+    },
+    "symptoms": [
+        "Memory usage exceeded 90% threshold",
+        "Response latency increased 3x in last 15 minutes",
+        "No recent deployments"
+    ],
+    "timestamp": "2026-02-11T12:00:00Z"
+}
